@@ -1,2 +1,2 @@
-.env
-data/
+private/config.php
+private/data/

@@ -17,7 +17,7 @@ function describe(o) {
 }
 const show = (id) => { for (const s of ['s-search', 's-book', 's-done']) $(s).hidden = s !== id; scrollTo(0, 0); };
 
-api('/api/config').then((c) => { $('agency').textContent = document.title = c.agency; $('sample').hidden = !c.sample; });
+api('api.php?r=config').then((c) => { $('agency').textContent = document.title = c.agency; $('sample').hidden = !c.sample; });
 
 const form = $('search'), picked = {};
 for (const k of ['from', 'to']) {
@@ -27,7 +27,7 @@ for (const k of ['from', 'to']) {
     delete picked[k]; clearTimeout(timer); const n = ++seq;
     timer = setTimeout(async () => {
       let list = [];
-      try { list = await api('/api/locations?q=' + encodeURIComponent(input.value)); } catch (e) { $('msg').textContent = e.message; }
+      try { list = await api('api.php?r=locations&q=' + encodeURIComponent(input.value.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))); } catch (e) { $('msg').textContent = e.message; }
       if (n !== seq) return;
       close(); if (!list.length) return;
       menu = el('div', { className: 'menu' }, ...list.map((p) => {
@@ -53,7 +53,7 @@ form.onsubmit = async (e) => {
   const c = { Adult: +form.adults.value, Child: +form.children.value, Infant: +form.infants.value };
   const btn = form.querySelector('.actions button'); btn.disabled = true; $('msg').textContent = 'Searching flights…';
   try {
-    const list = await api('/api/search?' + q); counts = c;
+    const list = await api('api.php?r=search&' + q); counts = c;
     $('msg').textContent = list.length ? `${list.length} options, cheapest first. Price is for all passengers. Times are local.` : 'No flights found. Try another date.';
     $('results').replaceChildren(...list.map((o) => {
       const b = el('button', { type: 'button', textContent: 'Choose' }); b.onclick = () => choose(o);
@@ -79,7 +79,7 @@ $('book').onsubmit = async (e) => {
   e.preventDefault(); const f = e.target, btn = f.querySelector('button'); btn.disabled = true; $('bmsg').textContent = '';
   try {
     const passengers = [...f.querySelectorAll('.pax')].map((r) => ({ first: r.querySelector('.first').value, last: r.querySelector('.last').value }));
-    const r = await api('/api/bookings', { offerId: offer.id, ...Object.fromEntries(new FormData(f)), passengers });
+    const r = await api('api.php?r=booking', { offerId: offer.id, ...Object.fromEntries(new FormData(f)), passengers });
     $('ref').textContent = r.ref; show('s-done');
   } catch (err) { $('bmsg').textContent = err.message; }
   btn.disabled = false;
@@ -87,7 +87,7 @@ $('book').onsubmit = async (e) => {
 $('lookup').onsubmit = async (e) => {
   e.preventDefault();
   try {
-    const b = await api('/api/lookup', Object.fromEntries(new FormData(e.target)));
+    const b = await api('api.php?r=lookup', Object.fromEntries(new FormData(e.target)));
     $('found').replaceChildren(el('p', {}, 'Status: ', el('span', { className: 'tag', textContent: b.status === 'new' ? 'Received, waiting for agency' : b.status })), describe(b.offer), el('p', { textContent: money(b.offer) }), b.agencyNote ? el('p', { textContent: 'Agency message: ' + b.agencyNote }) : '');
   } catch (err) { $('found').textContent = err.message; }
 };

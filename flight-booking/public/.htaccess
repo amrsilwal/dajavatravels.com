@@ -1,0 +1,9 @@
+Options -Indexes
+DirectoryIndex index.html
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "no-referrer"
+  <FilesMatch "\.html$">
+    Header set Content-Security-Policy "default-src 'self'; frame-ancestors 'none'"
+  </FilesMatch>
+</IfModule>
