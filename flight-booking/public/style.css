@@ -1,0 +1,21 @@
+:root{--ink:#17252e;--mute:#5a6b75;--line:#d5dee3;--bg:#f3f6f7;--brand:#0b5d6b;--card:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--brand);color:#fff;padding:16px 0}header .wrap{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+header a{color:#fff}header strong{font-size:20px}
+.wrap{max-width:920px;margin:auto;padding:0 16px}main.wrap{padding-top:24px;padding-bottom:64px}
+h1{font-size:28px;line-height:1.2;margin:0 0 16px}h2{font-size:20px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+label{display:block;font-size:14px;color:var(--mute);position:relative}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);padding:10px;border:1px solid #9fb0b8;border-radius:7px;background:#fff;margin-top:4px;min-height:46px}
+button{font:inherit;font-weight:600;background:var(--brand);color:#fff;border:0;border-radius:7px;padding:11px 20px;min-height:46px;cursor:pointer}
+button:disabled{opacity:.6}button.plain{background:none;color:var(--brand);padding:0 4px}
+:focus-visible{outline:3px solid #e0a02e;outline-offset:2px}
+.actions{margin-top:16px}.notice{background:#fff3d6;border-bottom:1px solid #e5c77a;padding:8px 0;font-size:14px}
+.menu{position:absolute;z-index:5;left:0;right:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:0 6px 18px #0002;overflow:hidden}
+.menu button{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);font-weight:400;border-radius:0;padding:9px 12px}
+.menu button:hover,.menu button:focus{background:#e4f0f2}
+.offer{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.offer>div:first-child{flex:1 1 320px}
+.leg{margin-top:8px}.mute{color:var(--mute);font-size:14px}.price{font-size:22px;font-weight:700}
+.err{color:#a32018;font-weight:600}.ref{font-size:28px;font-weight:700;letter-spacing:1px}.tag{font-weight:700;text-transform:capitalize}

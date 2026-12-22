@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight booking</title><link rel="stylesheet" href="/style.css"></head><body>
+<div class="notice" id="sample" hidden><div class="wrap">Demo mode: flights and prices are samples, not real.</div></div>
+<header><div class="wrap"><strong id="agency"></strong><a href="#check">Check my booking</a></div></header>
+<main class="wrap">
+<section id="s-search"><h1>Find a flight and request your booking</h1>
+<form id="search" class="card"><div class="grid">
+<label>From<input name="from" autocomplete="off" placeholder="Kathmandu" required></label>
+<label>To<input name="to" autocomplete="off" placeholder="Doha" required></label>
+<label>Departure<input type="date" name="depart" required></label>
+<label>Return (optional)<input type="date" name="return"></label>
+<label>Adults (12+)<input type="number" name="adults" value="1" min="1" max="9" required></label>
+<label>Children (2–11)<input type="number" name="children" value="0" min="0" max="8" required></label>
+<label>Infants (under 2)<input type="number" name="infants" value="0" min="0" max="9" required></label>
+<label>Cabin<select name="cabin"><option value="ECONOMY">Economy</option><option value="PREMIUM_ECONOMY">Premium economy</option><option value="BUSINESS">Business</option><option value="FIRST">First</option></select></label>
+</div><div class="actions"><button>Search flights</button></div></form>
+<p id="msg" role="status"></p><div id="results"></div></section>
+<section id="s-book" hidden><button class="plain" id="back" type="button">← Back to flights</button><h1>Request this booking</h1><div id="chosen" class="card"></div>
+<form id="book" class="card"><h2>Passengers</h2><p class="mute">Write names exactly as in the passport or ID.</p><div id="pax"></div>
+<h2>Contact</h2><div class="grid"><label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+<label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+<label>Email (optional)<input name="email" type="email" maxlength="120"></label></div>
+<label>Note (optional)<textarea name="note" maxlength="500"></textarea></label>
+<p class="mute">This is a request, not a ticket. No seat or price is held until the agency confirms with you.</p>
+<p id="bmsg" class="err" role="alert"></p><button>Send booking request</button></form></section>
+<section id="s-done" class="card" hidden><h1>Booking request received</h1><p>Your reference</p><p class="ref" id="ref"></p><p>Save this reference. The agency will contact you to confirm the seat, price and payment.</p></section>
+<section id="check" class="card"><h2>Check my booking</h2><form id="lookup"><div class="grid"><label>Reference<input name="ref" placeholder="BK1A2B3C4D" required></label><label>Phone used for booking<input name="phone" type="tel" required></label></div><div class="actions"><button>Check status</button></div></form><div id="found" role="status"></div></section>
+</main><script src="/app.js"></script></body></html>

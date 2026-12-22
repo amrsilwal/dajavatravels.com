@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: dajava-flights
+    branch: flight-booking
+    rootDir: flight-booking
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: "true"
+    startCommand: node server.js
+    healthCheckPath: /api/config
+    disk:
+      name: bookings
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: CURRENCY
+        value: NPR
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
+      - key: AMADEUS_API_KEY
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: AGENCY_NAME
+        sync: false
